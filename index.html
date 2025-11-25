@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>راهنمای جامع Git و GitHub CLI — گلس‌مورفیسم حرفه‌ای</title>
+    <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="container">
+            <header>
+                <h1>راهنمای جامع Git و GitHub CLI</h1>
+            </header>
+
+            <div class="panel layout">
+                <nav class="toc" aria-label="Table of Contents">
+                    <h3>Quick Navigation</h3>
+                    <a href="#auth">Authentication (auth)</a>
+                    <a href="#repo">Repository (repo)</a>
+                    <a href="#pr">Pull Request (pr)</a>
+                    <a href="#issue">Issue (issue)</a>
+                    <a href="#workflow">Workflow & Run</a>
+                    <a href="#release">Release (release)</a>
+                    <a href="#gist">Gist (gist)</a>
+                    <a href="#codespace">Codespace</a>
+                    <a href="#search">Search (search)</a>
+                    <a href="#api">API (gh api)</a>
+                    <a href="#alias">Alias</a>
+                    <a href="#config">Config</a>
+                    <a href="#keys">SSH / GPG Keys</a>
+                    <a href="#secret">Secrets & Variables</a>
+                    <a href="#extension">Extensions</a>
+                    <a href="#git-basics">🆕 دستورات اصلی Git</a>
+                </nav>
+
+                <main class="content">
+                    <!-- AUTH -->
+                    <section id="auth" class="cmd-group">
+                        <h2>🔐 احراز هویت — <code>gh auth</code></h2>
+                        <p class="desc">
+                            مدیریت کامل ورود، توکن‌ها و اتصال امن به
+                            میزبان‌های گیت‌هاب. این دستورها برای ایجاد اتصال
+                            معتبر بین محیط محلی شما و GitHub استفاده
+                            می‌شوند. می‌توانید با چندین حساب کاربری و انواع
+                            میزبان‌ها (github.com یا GitHub Enterprise) کار
+                            کنید.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">gh auth login</div>
+                            <div class="meta">
+                                شروع فرایند ورود تعاملی که شما را قدم به قدم
+                                راهنمایی می‌کند. روش‌های مختلف احراز هویت
+                                پشتیبانی می‌شود: مرورگر وب (پیش‌فرض)، توکن
+                                شخصی، یا SSH. برای محیط‌های سازمانی
+                                می‌توانید میزبان سفارشی تعریف کنید.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ورود ساده با مرورگر</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh auth login</span>
+                                        <hr />
+                                        <span dir="rtl"># ورود با توکن</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh auth login --with-token &lt;
+                                            token.txt</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># ورود به GitHub Enterprise</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh auth login --hostname
+                                            github.company.com</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">gh auth status</div>
+                            <div class="meta">
+                                نمایش کامل وضعیت احراز هویت شما شامل: حساب
+                                کاربری فعال، سطح دسترسی‌های توکن، پروتکل Git
+                                و تمام میزبان‌های پیکربندی‌شده. این دستور
+                                برای عیب‌یابی مشکلات ورود بسیار مفید است.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># بررسی وضعیت احراز هویت</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh auth status</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># نمایش جزئیات کامل</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh auth status --show-token</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh auth logout / refresh / token
+                            </div>
+                            <div class="meta">
+                                مدیریت جلسه کاری: خروج امن از حساب،
+                                تازه‌سازی توکن‌های منقضی‌شده، یا دریافت توکن
+                                فعلی برای استفاده در اسکریپت‌ها و ابزارهای
+                                دیگر. کاربردی برای جابجایی بین حساب‌های
+                                مختلف.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># خروج از حساب</span>
+                                        <br />
+                                        <span dir="ltr">gh auth logout</span>
+                                        <hr />
+                                        <span dir="rtl"># تازه‌سازی توکن</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh auth refresh --scopes repo</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># دریافت توکن فعلی</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh auth token</span>
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- REPO -->
+                    <section id="repo" class="cmd-group">
+                        <h2>📁 مدیریت ریپازیتوری — <code>gh repo</code></h2>
+                        <p class="desc">
+                            مجموعه کاملی از ابزارها برای مدیریت مخازن کد شما
+                            از ایجاد تا حذف. این دستورها امکان کلون کردن،
+                            فورک، همگام‌سازی، تنظیمات و بسیاری از عملیات
+                            مرتبط با مخازن GitHub را بدون نیاز به استفاده از
+                            رابط وب فراهم می‌کنند.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">gh repo create</div>
+                            <div class="meta">
+                                ایجاد مخزن جدید با تنظیمات کامل. می‌توانید
+                                مخزن خصوصی یا عمومی ایجاد کرده، فایل‌های
+                                اولیه اضافه کنید، و حتی بلافاصله کلون کنید.
+                                پشتیبانی از قالب‌های آماده و تنظیمات پیشرفته
+                                مانند لایسنس و gitignore.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># ایجاد مخزن ساده</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo create my-project</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># ایجاد مخزن خصوصی با README</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo create my-repo --private
+                                            --add-readme</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># ایجاد و کلون فوری</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo create my-app --clone</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh repo clone / view / list
+                            </div>
+                            <div class="meta">
+                                کلون هوشمند مخازن، مشاهده اطلاعات کامل، و
+                                لیست‌گیری با فیلترهای قدرتمند. دستور view
+                                امکان خواندن README، مشاهده آمار و باز کردن
+                                در مرورگر را فراهم می‌کند. دستور list برای
+                                مدیریت مخازن متعدد بسیار مفید است.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># کلون مخزن</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo clone owner/repo-name</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># مشاهده اطلاعات مخزن</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo view owner/repo</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># لیست مخازن شخصی</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo list --limit 10</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">gh repo fork</div>
+                            <div class="meta">
+                                ایجاد فورک حرفه‌ای با امکان کلون خودکار و
+                                تنظیم remote های مناسب. ایده‌آل برای مشارکت
+                                در پروژه‌های متن‌باز یا ایجاد نسخه شخصی از
+                                یک مخزن. پشتیبانی از تعیین نام و سازمان
+                                مقصد.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># فورک ساده</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo fork owner/repo</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># فورک و کلون فوری</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo fork owner/repo
+                                            --clone</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># فورک با نام سفارشی</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo fork owner/repo --fork-name
+                                            my-fork</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh repo sync / set-default / archive /
+                                delete
+                            </div>
+                            <div class="meta">
+                                ابزارهای پیشرفته برای نگهداری مخازن:
+                                همگام‌سازی فورک با مخزن اصلی، تعیین مخزن
+                                پیش‌فرض برای دستورات، آرشیو امن پروژه‌های
+                                تمام‌شده، و حذف کنترل‌شده مخازن غیرضروری.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># همگام‌سازی فورک</span>
+                                        <br />
+                                        <span dir="ltr">gh repo sync</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># تعیین مخزن پیش‌فرض</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo set-default
+                                            owner/repo</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># حذف مخزن</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh repo delete owner/repo
+                                            --confirm</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PR -->
+                    <section id="pr" class="cmd-group">
+                        <h2>🔀 مدیریت Pull Request — <code>gh pr</code></h2>
+                        <p class="desc">
+                            جعبه‌ابزار کامل برای مدیریت چرخه حیات Pull
+                            Requestها از ایجاد تا مرج. این دستورها امکان
+                            ایجاد، بررسی، کامنت‌گذاری، تست و ادغام تغییرات
+                            را بدون نیاز به ترک محیط ترمینال فراهم می‌آورند.
+                            مناسب برای تیم‌های توسعه‌دهنده.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">gh pr create</div>
+                            <div class="meta">
+                                ایجاد Pull Request حرفه‌ای با امکان تولید
+                                خودکار عنوان و توضیحات از commit messages.
+                                پشتیبانی از تخصیص reviewers، labels،
+                                milestones و draft PRها. می‌توان از قالب‌های
+                                آماده یا تنظیمات سفارشی استفاده کرد.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># ایجاد PR ساده</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh pr create --fill</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># ایجاد PR Draft</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh pr create --draft --title "WIP:
+                                            New feature"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># ایجاد PR با reviewer</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh pr create --fill --reviewer
+                                            john,mary</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh pr list / view / status
+                            </div>
+                            <div class="meta">
+                                نظارت جامع بر PR ها با فیلترهای قدرتمند و
+                                نمایش جزئیات کامل. دستور status نمای کلی از
+                                PR های مربوط به شما ارائه می‌دهد. امکان
+                                مشاهده فایل‌های تغییر یافته، کامنت‌ها و
+                                تاریخچه review.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># لیست PR های باز</span>
+                                        <br />
+                                        <span dir="ltr">gh pr list</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># مشاهده جزئیات PR</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh pr view 123</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># نمای کلی PR های شما</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh pr status</span>
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh pr checkout / diff / review
+                            </div>
+                            <div class="meta">
+                                ابزارهای تحلیل و بررسی PR. امکان سوییچ سریع
+                                به شاخه PR، مقایسه تغییرات و ارائه review
+                                های مفصل با کامنت و تصمیم‌گیری
+                                (approve/request changes). مناسب برای فرآیند
+                                code review تیمی.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># سوییچ به شاخه PR</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh pr checkout 123</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># مشاهده تغییرات</span>
+                                        <br />
+                                        <span dir="ltr">gh pr diff 123</span>
+                                        <hr />
+                                        <span dir="rtl"># تایید PR</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh pr review 123 --approve</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh pr merge / close / ready
+                            </div>
+                            <div class="meta">
+                                مدیریت وضعیت PR و عملیات ادغام با
+                                استراتژی‌های مختلف. امکان merge معمولی،
+                                squash merge برای تاریخچه تمیز، و مدیریت
+                                وضعیت PR (بستن، بازگشایی، تبدیل draft به
+                                ready).
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># ادغام ساده</span>
+                                        <br />
+                                        <span dir="ltr">gh pr merge 123</span>
+                                        <hr />
+                                        <span dir="rtl"># ادغام با squash</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh pr merge 123 --squash
+                                            --delete-branch</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># بستن PR بدون merge</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh pr close 123</span>
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ISSUE -->
+                    <section id="issue" class="cmd-group">
+                        <h2>🐛 مدیریت Issues — <code>gh issue</code></h2>
+                        <p class="desc">
+                            ابزار کامل برای مدیریت مسائل، باگ‌ها و feature
+                            requests پروژه. از ایجاد Issue تا بررسی، تخصیص و
+                            بستن آن‌ها، همه‌چیز در ترمینال. مناسب برای
+                            تیم‌های توسعه و مدیریت پروژه.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh issue create / list / view
+                            </div>
+                            <div class="meta">
+                                ایجاد مسائل جدید با جزئیات کامل، مشاهده لیست
+                                با فیلترهای متنوع و بررسی جزئیات هر Issue
+                                شامل کامنت‌ها، لیبل‌ها و assignees. امکان
+                                استفاده از قالب‌های Issue برای
+                                استانداردسازی.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ایجاد Issue ساده</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh issue create --title "Fix bug"
+                                            --body "Description"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># لیست Issues</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh issue list --state open</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># مشاهده جزئیات Issue</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh issue view 45</span>
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh issue edit / comment / close
+                            </div>
+                            <div class="meta">
+                                ویرایش اطلاعات Issue، افزودن کامنت برای بحث
+                                و همکاری، و بستن Issues حل‌شده. امکان تغییر
+                                لیبل‌ها، assignees و milestone. مناسب برای
+                                مدیریت lifecycle کامل مسائل.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ویرایش عنوان Issue</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh issue edit 45 --title "New
+                                            title"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># افزودن کامنت</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh issue comment 45 --body "Working
+                                            on this"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># بستن Issue</span>
+                                        <br />
+                                        <span dir="ltr">gh issue close 45</span>
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh issue develop / pin / status
+                            </div>
+                            <div class="meta">
+                                ایجاد شاخه توسعه مرتبط با Issue، سنجاق‌کردن
+                                Issues مهم و مشاهده وضعیت کلی Issues مربوط
+                                به شما. کاربردی برای ایجاد workflow منطقی
+                                بین Issues و کد.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ایجاد شاخه برای Issue</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh issue develop 45</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># سنجاق‌کردن Issue</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh issue pin 45</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># نمایش وضعیت Issues شما</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh issue status</span>
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- WORKFLOW & RUN -->
+                    <section id="workflow" class="cmd-group">
+                        <h2>
+                            ⚙️ Workflow و اجراها —
+                            <code>gh workflow</code> / <code>gh run</code>
+                        </h2>
+                        <p class="desc">
+                            مدیریت GitHub Actions: لیست، مشاهده، اجرای دستی،
+                            و دانلود آرتیفکت‌ها.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh workflow list / run / enable
+                            </div>
+                            <div class="meta">
+                                مشاهده فایل‌های workflow موجود، اجرای دستی
+                                آن‌ها با پارامترهای سفارشی، و فعال/غیرفعال
+                                کردن workflows. مفید برای مدیریت CI/CD
+                                pipelines.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># لیست workflows</span>
+                                        <br />
+                                        <span dir="ltr">gh workflow list</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># اجرای دستی workflow</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh workflow run ci.yml --ref
+                                            main</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># فعال/غیرفعال کردن</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh workflow enable ci.yml</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh run list / view / download
+                            </div>
+                            <div class="meta">
+                                نظارت بر اجراهای workflow، مشاهده لاگ‌ها
+                                برای عیب‌یابی، دانلود آرتیفکت‌های تولید شده
+                                و اجرای مجدد workflows ناموفق.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># لیست اجراها</span>
+                                        <br />
+                                        <span dir="ltr">gh run list</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># مشاهده جزئیات اجرا</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh run view 987 --log</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># دانلود آرتیفکت‌ها</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh run download 987</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- RELEASE -->
+                    <section id="release" class="cmd-group">
+                        <h2>🏷 ریلیزها — <code>gh release</code></h2>
+                        <p class="desc">
+                            ایجاد، مشاهده و مدیریت نسخه‌ها (releases) و
+                            الصاق آرتیفکت‌ها.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh release create / list / view
+                            </div>
+                            <div class="meta">
+                                ایجاد release جدید با یادداشت‌های تولید
+                                خودکار از commit messages، الصاق فایل‌های
+                                باینری، مشاهده لیست releases و جزئیات هر
+                                نسخه. مناسب برای انتشار نسخه‌های جدید
+                                نرم‌افزار.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ایجاد release جدید</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh release create v1.2.0
+                                            --generate-notes</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># ایجاد با فایل‌های ضمیمه</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh release create v1.2.0
+                                            ./dist/*.zip --title "Version
+                                            1.2.0"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># لیست releases</span>
+                                        <br />
+                                        <span dir="ltr">gh release list</span>
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- GIST -->
+                    <section id="gist" class="cmd-group">
+                        <h2>📎 Gist — <code>gh gist</code></h2>
+                        <p class="desc">
+                            مدیریت قطعات کد (Gists) به‌صورت سریع از ترمینال.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh gist create / list / view / edit / delete
+                            </div>
+                            <div class="meta">
+                                ایجاد Gist عمومی یا محرمانه، ویرایش و حذف.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ایجاد Gist عمومی</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh gist create snippet.js --public
+                                            --desc "Example"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># لیست Gists</span>
+                                        <br />
+                                        <span dir="ltr">gh gist list</span>
+                                        <hr />
+                                        <span dir="rtl"># مشاهده Gist</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh gist view GIST_ID</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># ویرایش Gist</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh gist edit GIST_ID file.js</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># حذف Gist</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh gist delete GIST_ID</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CODESPACE -->
+                    <section id="codespace" class="cmd-group">
+                        <h2>🖥 Codespace — <code>gh codespace</code></h2>
+                        <p class="desc">
+                            ایجاد و مدیریت محیط توسعهٔ ابری (Codespaces).
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh codespace list / create / open / stop /
+                                delete
+                            </div>
+                            <div class="meta">
+                                کار با Codespaces، اتصال SSH، مشاهده پورت‌ها
+                                و لاگ‌ها.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># لیست Codespaces</span>
+                                        <br />
+                                        <span dir="ltr">gh codespace list</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># ایجاد Codespace جدید</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh codespace create --repo
+                                            OWNER/REPO --branch main</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># اتصال SSH</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh codespace ssh -c NAME</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># توقف Codespace</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh codespace stop -c NAME</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># حذف Codespace</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh codespace delete -c NAME</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># مشاهده پورت‌ها</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh codespace ports -c NAME</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SEARCH -->
+                    <section id="search" class="cmd-group">
+                        <h2>🔎 جستجو — <code>gh search</code></h2>
+                        <p class="desc">
+                            جستجو در مخازن، Issues، PRها و کد با فیلترها و
+                            مرتب‌سازی.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh search repos / issues / prs / code
+                            </div>
+                            <div class="meta">
+                                کوئری‌های پیچیده برای فیلترها و مرتب‌سازی.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># جستجوی مخازن</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh search repos "vite" --language
+                                            js --stars "&gt;100" --sort
+                                            stars</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># جستجوی Issues</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh search issues "bug" --state
+                                            open</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># جستجوی PRها</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh search prs "authentication"
+                                            --author user</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- API -->
+                    <section id="api" class="cmd-group">
+                        <h2>🔗 API — <code>gh api</code></h2>
+                        <p class="desc">
+                            فرخوانی مستقیم REST یا GraphQL با پشتیبانی از
+                            هدرها، پارامترها و صفحه‌بندی.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">gh api (REST / GraphQL)</div>
+                            <div class="meta">
+                                فرخوانی مستقیم API های GitHub برای عملیات
+                                پیشرفته که در دستورات معمولی موجود نیست.
+                                پشتیبانی از REST API و GraphQL، ارسال
+                                درخواست‌های سفارشی و دریافت پاسخ در JSON.
+                                مناسب برای اسکریپت‌نویسی و اتوماسیون
+                                پیشرفته.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># فرخوانی REST API</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh api
+                                            repos/owner/repo/issues</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># ایجاد Issue با API</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh api repos/owner/repo/issues -f
+                                            title="Bug" -X POST</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># GraphQL query</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh api graphql -f query='{ viewer {
+                                            login } }'</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ALIAS -->
+                    <section id="alias" class="cmd-group">
+                        <h2>⚡ Alias — <code>gh alias</code></h2>
+                        <p class="desc">
+                            تعریف میان‌برهای سفارشی برای کاهش تایپ و ایجاد
+                            دستورهای ترکیبی.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh alias set / list / delete
+                            </div>
+                            <div class="meta">
+                                می‌توانید aliasها را برای تیم یا محیط محلی
+                                تعریف کنید.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># تعریف alias جدید</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh alias set pr-open 'pr create
+                                            --fill --web'</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># لیست aliasها</span>
+                                        <br />
+                                        <span dir="ltr">gh alias list</span>
+                                        <hr />
+                                        <span dir="rtl"># حذف alias</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh alias delete pr-open</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONFIG -->
+                    <section id="config" class="cmd-group">
+                        <h2>🛠 پیکربندی — <code>gh config</code></h2>
+                        <p class="desc">
+                            تنظیم گزینه‌های CLI مانند پروتکل گیت پیش‌فرض،
+                            ویرایشگر، pager و...
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh config set / get / list
+                            </div>
+                            <div class="meta">
+                                مدیریت تنظیمات محلی و جهانی برای رفتار gh
+                                CLI. امکان تعیین پروتکل Git، ویرایشگر
+                                پیش‌فرض، و سایر گزینه‌های شخصی‌سازی. این
+                                تنظیمات در فایل config ذخیره شده و بر تمام
+                                دستورات gh تاثیر می‌گذارند.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># تنظیم پروتکل Git</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh config set git_protocol
+                                            ssh</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># مشاهده تنظیمات</span>
+                                        <br />
+                                        <span dir="ltr">gh config list</span>
+                                        <hr />
+                                        <span dir="rtl"># پاک کردن cache</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh config clear-cache</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- KEYS -->
+                    <section id="keys" class="cmd-group">
+                        <h2>
+                            🔑 کلیدها — <code>gh ssh-key</code> /
+                            <code>gh gpg-key</code>
+                        </h2>
+                        <p class="desc">
+                            افزودن، فهرست و حذف کلیدهای SSH و GPG برای احراز
+                            هویت و امضای کامیت.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh ssh-key add / list / delete
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># افزودن کلید SSH</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh ssh-key add ~/.ssh/id_rsa.pub
+                                            --title "laptop"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># لیست کلیدهای SSH</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh ssh-key list</span>
+                                        <hr />
+                                        <span dir="rtl"># حذف کلید SSH</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh ssh-key delete KEY_ID</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                gh gpg-key add / list / delete
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># افزودن کلید GPG</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh gpg-key add
+                                            ~/.gnupg/pubkey.gpg</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># لیست کلیدهای GPG</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh gpg-key list</span>
+                                        <hr />
+                                        <span dir="rtl"># حذف کلید GPG</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh gpg-key delete KEY_ID</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECRETS & VARIABLE -->
+                    <section id="secret" class="cmd-group">
+                        <h2>🔐 Secrets & Variables</h2>
+                        <p class="desc">
+                            مدیریت مقادیر حساس برای Actions، Codespaces و
+                            محیط‌های دیگر.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">gh secret / variable</div>
+                            <div class="meta">
+                                مدیریت متغیرهای محیطی و اطلاعات حساس برای
+                                GitHub Actions. Secrets برای اطلاعات محرمانه
+                                مثل API keys، Variables برای مقادیر عمومی.
+                                این متغیرها در workflows قابل دسترسی هستند و
+                                امنیت پروژه را تضمین می‌کنند.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># لیست secrets</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh secret list --app actions</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># تنظیم secret جدید</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh secret set API_KEY --body
+                                            "secret-value"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># مدیریت variables</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh variable set ENV_NAME
+                                            production</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- EXTENSIONS -->
+                    <section id="extension" class="cmd-group">
+                        <h2>🧩 Extensions — <code>gh extension</code></h2>
+                        <p class="desc">
+                            نصب، حذف و مدیریت افزونه‌هایی که قابلیت‌های gh
+                            را گسترش می‌دهند.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">
+                                gh extension list / install / remove /
+                                upgrade
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># لیست extensionها</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">gh extension list</span>
+                                        <hr />
+                                        <span dir="rtl"># نصب extension</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh extension install
+                                            OWNER/REPO</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># حذف extension</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh extension remove NAME</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># به‌روزرسانی extension</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >gh extension upgrade NAME</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- BASIC GIT COMMANDS -->
+                    <section id="git-basics" class="cmd-group">
+                        <h2>⚡ دستورات اصلی Git — <code>git</code></h2>
+                        <p class="desc">
+                            راهنمای جامع دستورات پایه‌ای Git برای مدیریت
+                            ورژن کد شما. این دستورات اساس کار با سیستم کنترل
+                            ورژن Git را تشکیل می‌دهند و برای هر توسعه‌دهنده
+                            ضروری هستند.
+                        </p>
+
+                        <div class="card">
+                            <div class="label">git init / clone</div>
+                            <div class="meta">
+                                شروع پروژه جدید یا کپی کردن مخزن موجود به
+                                محیط محلی شما. git init پوشه فعلی را به مخزن
+                                Git تبدیل می‌کند، git clone مخزن از راه دور
+                                را دانلود و راه‌اندازی می‌کند.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># شروع مخزن جدید</span>
+                                        <br />
+                                        <span dir="ltr">git init</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># کلون مخزن از GitHub</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >git clone
+                                            https://github.com/user/repo.git</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># کلون در پوشه مخصوص</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >git clone
+                                            https://github.com/user/repo.git
+                                            my-folder</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">git add / commit</div>
+                            <div class="meta">
+                                اضافه کردن تغییرات به staging area و ثبت
+                                آن‌ها در تاریخچه. git add فایل‌های مورد نظر
+                                را برای commit آماده می‌کند، git commit
+                                تغییرات را با پیام توضیحی در تاریخچه ذخیره
+                                می‌کند.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># اضافه کردن فایل خاص</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >git add filename.txt</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># اضافه کردن همه فایل‌ها</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git add .</span>
+                                        <hr />
+                                        <span dir="rtl"># commit با پیام</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >git commit -m "Add login
+                                            functionality"</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">git status / log / diff</div>
+                            <div class="meta">
+                                بررسی وضعیت فعلی مخزن، مشاهده تاریخچه commit
+                                ها و مقایسه تغییرات. این دستورها برای درک
+                                وضعیت پروژه و ردیابی تغییرات ضروری هستند.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># وضعیت فعلی مخزن</span>
+                                        <br />
+                                        <span dir="ltr">git status</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># تاریخچه commit ها</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git log --oneline</span>
+                                        <hr />
+                                        <span dir="rtl"># مشاهده تغییرات</span>
+                                        <br />
+                                        <span dir="ltr">git diff</span>
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                git branch / checkout / switch
+                            </div>
+                            <div class="meta">
+                                مدیریت شاخه‌ها برای توسعه موازی قابلیت‌ها.
+                                امکان ایجاد، حذف، تغییر و ادغام شاخه‌ها.
+                                دستور switch جدیدتر و واضح‌تر از checkout
+                                است.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># لیست شاخه‌ها</span>
+                                        <br />
+                                        <span dir="ltr">git branch</span>
+                                        <hr />
+                                        <span dir="rtl"># ایجاد شاخه جدید</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >git branch
+                                            feature/new-feature</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># تغییر شاخه</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >git switch
+                                            feature/new-feature</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">git merge / rebase</div>
+                            <div class="meta">
+                                ادغام تغییرات از شاخه‌های مختلف. merge
+                                تاریخچه را حفظ می‌کند، rebase تاریخچه خطی و
+                                تمیزتری ایجاد می‌کند. هر کدام مزایا و
+                                کاربردهای خاص دارند.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ادغام شاخه به main</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git switch main</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >git merge feature/new-feature</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># rebase شاخه روی main</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >git switch feature/my-feature</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git rebase main</span>
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">git push / pull / fetch</div>
+                            <div class="meta">
+                                همگام‌سازی با مخازن remote. push برای ارسال
+                                تغییرات محلی، pull برای دریافت و ادغام
+                                تغییرات remote، fetch فقط برای دانلود بدون
+                                ادغام. مدیریت proper workflow team.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"># ارسال تغییرات</span>
+                                        <br />
+                                        <span dir="ltr">git push</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># دریافت و ادغام تغییرات</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git pull</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># دریافت بدون ادغام</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git fetch</span>
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                git stash / reset / restore
+                            </div>
+                            <div class="meta">
+                                مدیریت تغییرات موقت و بازگردانی فایل‌ها.
+                                stash برای ذخیره موقت تغییرات، reset برای
+                                بازگردانی commit ها، restore برای بازگردانی
+                                فایل‌ها. دستورات قدرتمند برای کنترل کامل بر
+                                تغییرات.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># ذخیره موقت تغییرات</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git stash</span>
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># بازگردانی آخرین stash</span
+                                        >
+                                        <br />
+                                        <span dir="ltr">git stash pop</span>
+                                        <hr />
+                                        <span dir="rtl"># بازگردانی فایل</span>
+                                        <br />
+                                        <span dir="ltr"
+                                            >git restore filename.txt</span
+                                        >
+                                    </code>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="label">
+                                git remote / config / tag
+                            </div>
+                            <div class="meta">
+                                تنظیمات و مدیریت مخزن. remote برای مدیریت
+                                مخازن از راه دور، config برای تنظیمات Git،
+                                tag برای علامت‌گذاری نسخه‌ها. ضروری برای
+                                راه‌اندازی proper development environment.
+                            </div>
+                            <div class="code">
+                                <code>
+                                        <span dir="rtl"
+                                            ># اضافه کردن remote</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >git remote add origin
+                                            https://github.com/user/repo.git</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"
+                                            ># تنظیم نام و ایمیل</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >git config --global user.name "Your
+                                            Name"</span
+                                        >
+                                        <br />
+                                        <span dir="ltr"
+                                            >git config --global user.email
+                                            "your@email.com"</span
+                                        >
+                                        <hr />
+                                        <span dir="rtl"># ایجاد tag</span>
+                                        <br />
+                                        <span dir="ltr">git tag v1.0.0</span>
+                                    </code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer dir="rtl">
+                        این راهنمای جامع شامل دستورات اصلی Git و GitHub CLI
+                        است که با توضیحات فارسی دقیق، مثال‌های عملی و نکات
+                        کاربردی تهیه شده است. مناسب برای توسعه‌دهندگان از
+                        سطح مبتدی تا حرفه‌ای. برای اطلاعات جزئی‌تر هر دستور،
+                        از `--help` استفاده کنید.
+                    </footer>
+                </main>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
